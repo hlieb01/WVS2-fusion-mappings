@@ -6,17 +6,22 @@ on:
       game_version:
         description: Game build version
         required: true
-        default: '1.6.2'
+        default: '13.6.1'
         type: string
       arch_tag:
         description: Target Android ABI
         required: true
-        default: armeabi-v7a
+        default: arm64-v8a
         type: string
       mapping_version:
         description: Mapping dataset version
         required: true
         default: v2
+        type: string
+      library_url:
+        description: One-time URL for a temporary library download; omit for configured sources
+        required: false
+        default: ''
         type: string
 
 permissions:
@@ -38,6 +43,12 @@ jobs:
           ref: ${{ github.ref_name }}
           persist-credentials: true
 
+      - name: Mask one-time library URL
+        if: ${{ inputs.library_url != '' }}
+        env:
+          LIBRARY_URL: ${{ inputs.library_url }}
+        run: echo "::add-mask::$LIBRARY_URL"
+
       - name: Prepare output name
         id: meta
         shell: bash
@@ -50,7 +61,7 @@ jobs:
           for value in "$GAME_VERSION" "$ARCH_TAG" "$MAPPING_VERSION"; do
             [[ "$value" =~ ^[A-Za-z0-9._-]+$ ]] || { echo 'Invalid filename component' >&2; exit 2; }
           done
-          [[ "$ARCH_TAG" == 'armeabi-v7a' ]] || { echo 'This source APK contains armeabi-v7a only' >&2; exit 2; }
+          [[ "$ARCH_TAG" == 'armeabi-v7a' || "$ARCH_TAG" == 'arm64-v8a' ]] || { echo 'Unsupported Android ABI' >&2; exit 2; }
           run_date="$(date -u +%F)"
           output_stem="mapping-${run_date}-${GAME_VERSION}-${ARCH_TAG}-${MAPPING_VERSION}-angr-xrefs"
           echo "run_date=$run_date" >> "$GITHUB_OUTPUT"
@@ -64,16 +75,41 @@ jobs:
       - name: Install angr
         run: python -m pip install 'angr==10.0.8'
 
-      - name: Download APK and extract only the native library
+      - name: Download only the selected native library
         shell: bash
+        env:
+          GAME_VERSION: ${{ inputs.game_version }}
+          ARCH_TAG: ${{ inputs.arch_tag }}
+          INPUT_LIBRARY_URL: ${{ inputs.library_url }}
+          ARM64_LIBRARY_URL: ${{ secrets.WVS2_LATEST_ARM64_LIBRARY_URL }}
+          ARMV7_LIBRARY_URL: ${{ secrets.WVS2_LATEST_ARMV7_LIBRARY_URL }}
         run: |
           set -euo pipefail
           apk="$RUNNER_TEMP/pvz2.apk"
           library="$RUNNER_TEMP/libPVZ2.so"
-          curl -fL --retry 4 --retry-delay 5 \
-            'https://archive.org/download/plants-vs-zombies-2-1.6-apk-and-obb/Plants%20vs%20Zombies%202%201.6.2%20November.apk' \
-            -o "$apk"
-          unzip -p "$apk" 'lib/armeabi-v7a/libPVZ2.so' > "$library"
+          if [[ -n "${INPUT_LIBRARY_URL:-}" ]]; then
+            curl -fLsS --retry 4 --retry-delay 5 "$INPUT_LIBRARY_URL" -o "$library"
+          elif [[ "$ARCH_TAG" == 'arm64-v8a' ]]; then
+            library_url="${ARM64_LIBRARY_URL:-}"
+            if [[ -n "$library_url" ]]; then
+              curl -fLsS --retry 4 --retry-delay 5 "$library_url" -o "$library"
+            fi
+          elif [[ "$ARCH_TAG" == 'armeabi-v7a' ]]; then
+            library_url="${ARMV7_LIBRARY_URL:-}"
+            if [[ -n "$library_url" ]]; then
+              curl -fLsS --retry 4 --retry-delay 5 "$library_url" -o "$library"
+            fi
+          fi
+          if [[ ! -s "$library" && "$GAME_VERSION" == '1.6.2' && "$ARCH_TAG" == 'armeabi-v7a' ]]; then
+            curl -fL --retry 4 --retry-delay 5 \
+              'https://archive.org/download/plants-vs-zombies-2-1.6-apk-and-obb/Plants%20vs%20Zombies%202%201.6.2%20November.apk' \
+              -o "$apk"
+            unzip -p "$apk" "lib/${ARCH_TAG}/libPVZ2.so" > "$library"
+          fi
+          if [[ ! -s "$library" ]]; then
+            echo 'No temporary library URL configured for this game version and ABI.' >&2
+            exit 2
+          fi
           test -s "$library"
           file "$library"
           rm -f "$apk"
@@ -114,7 +150,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: angr-xrefs-${{ steps.meta.outputs.run_date }}
+          name: angr-xrefs-${{ steps.meta.outputs.run_date }}-${{ inputs.arch_tag }}
           path: |
             ${{ steps.meta.outputs.output_stem }}.jsonl
             ${{ steps.meta.outputs.output_stem }}.json

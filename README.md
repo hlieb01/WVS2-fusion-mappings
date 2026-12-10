@@ -13,19 +13,21 @@
 
 ## GitHub Actions
 
-Запустите `Generate angr mapping` через вкладку Actions и укажите версию игры, ABI и версию набора. Workflow извлекает библиотеку только во временную среду runner, запускает CFG/XRef-анализ, публикует отчётный artifact и коммитит три текстовых файла. APK удаляется сразу после извлечения, а APK и `.so` не добавляются в Git.
+Запустите `Generate angr mapping` через вкладку Actions и укажите версию игры, ABI и версию набора. Поддерживаются `arm64-v8a` и `armeabi-v7a`. Workflow загружает только выбранную `.so` во временную папку runner, запускает CFG/XRef-анализ, проверяет наличие XRef Code, публикует отчётный artifact и коммитит три текстовых файла. Бинарная библиотека удаляется после анализа и никогда не добавляется в Git.
+
+Для версии игры и ABI, которых нет в архивном источнике 1.6.2, можно передать одноразовый URL через необязательный `library_url` при ручном запуске workflow. Workflow маскирует URL в логах; используйте такой input только для короткоживущих ссылок, которые после скачивания перестают работать. Для повторных запусков настройте приватные Actions secrets `WVS2_LATEST_ARM64_LIBRARY_URL` и `WVS2_LATEST_ARMV7_LIBRARY_URL` вместо публикации постоянных ссылок в inputs.
 
 ## Output format
 
 Каждый экспорт следует шаблону `mapping-<date>-<gameversion>-<arch>-<version>-angr-xrefs.<format>`. Workflow сохраняет три файла с общим stem: `.jsonl`, `.json` и `.csv`. Записи включают строковые якоря, XRef-адрес инструкции, адрес/имя предполагаемой функции и `xref_code` с дизассемблированным контекстом.
 
-Локальный запуск для APK 1.6.2 с ARMv7-библиотекой создаёт все три формата:
+Локальный запуск для PVZ2 13.6.1 создаёт все три формата:
 
 ```sh
 python angr_auto_find.py /path/to/libPVZ2.so \
-  --game-version 1.6.2 --arch-tag armeabi-v7a --mapping-version v2 \
+  --game-version 13.6.1 --arch-tag arm64-v8a --mapping-version v2 \
   --fast --format all \
-  --output mapping-2026-12-10-1.6.2-armeabi-v7a-v2-angr-xrefs
+  --output mapping-2026-12-10-13.6.1-arm64-v8a-v2-angr-xrefs
 ```
 
 Названия функций и адреса требуют проверки в Ghidra. Для собственных медиафайлов проекта предпочитайте Opus (`.opus`) для аудио и WebP (`.webp`) для изображений.
