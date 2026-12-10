@@ -88,7 +88,18 @@ def main():
         cfg_options.update({"regions": regions, "resolve_indirect_jumps": False,
                             "function_prologues": False, "eh_frame": False,
                             "exceptions": False, "force_complete_scan": False})
-    cfg = project.analyses.CFGFast(**cfg_options)
+    # angr 10.x may raise KeyError while deleting overlapping mixed ARM/Thumb
+    # blocks in CFGFast's final cleanup. Preserve the CFG for XREF triage instead.
+    if args.fast and project.arch.name.upper().startswith("ARM"):
+        from angr.analyses.cfg.cfg_fast import CFGFast
+        original_cleanup = CFGFast._remove_redundant_overlapping_blocks
+        CFGFast._remove_redundant_overlapping_blocks = lambda self, *a, **kw: None
+        try:
+            cfg = project.analyses.CFGFast(**cfg_options)
+        finally:
+            CFGFast._remove_redundant_overlapping_blocks = original_cleanup
+    else:
+        cfg = project.analyses.CFGFast(**cfg_options)
     print("Recovered {} functions".format(len(cfg.kb.functions)), flush=True)
 
     records = []

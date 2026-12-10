@@ -1,0 +1,126 @@
+name: Generate angr mapping
+
+on:
+  workflow_dispatch:
+    inputs:
+      game_version:
+        description: Game build version
+        required: true
+        default: '1.6.2'
+        type: string
+      arch_tag:
+        description: Target Android ABI
+        required: true
+        default: armeabi-v7a
+        type: string
+      mapping_version:
+        description: Mapping dataset version
+        required: true
+        default: v1
+        type: string
+
+permissions:
+  contents: write
+
+concurrency:
+  group: angr-mapping-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  analyze:
+    name: Analyze libPVZ2.so with angr
+    runs-on: ubuntu-24.04
+    timeout-minutes: 360
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+          persist-credentials: true
+
+      - name: Prepare output name
+        id: meta
+        shell: bash
+        env:
+          GAME_VERSION: ${{ inputs.game_version }}
+          ARCH_TAG: ${{ inputs.arch_tag }}
+          MAPPING_VERSION: ${{ inputs.mapping_version }}
+        run: |
+          set -euo pipefail
+          for value in "$GAME_VERSION" "$ARCH_TAG" "$MAPPING_VERSION"; do
+            [[ "$value" =~ ^[A-Za-z0-9._-]+$ ]] || { echo 'Invalid filename component' >&2; exit 2; }
+          done
+          [[ "$ARCH_TAG" == 'armeabi-v7a' ]] || { echo 'This source APK contains armeabi-v7a only' >&2; exit 2; }
+          run_date="$(date -u +%F)"
+          output_name="mapping-${run_date}-${GAME_VERSION}-${ARCH_TAG}-${MAPPING_VERSION}.jsonl"
+          echo "run_date=$run_date" >> "$GITHUB_OUTPUT"
+          echo "output_name=$output_name" >> "$GITHUB_OUTPUT"
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install angr
+        run: python -m pip install 'angr==10.0.8'
+
+      - name: Download APK and extract only the native library
+        shell: bash
+        run: |
+          set -euo pipefail
+          apk="$RUNNER_TEMP/pvz2.apk"
+          library="$RUNNER_TEMP/libPVZ2.so"
+          curl -fL --retry 4 --retry-delay 5 \
+            'https://archive.org/download/plants-vs-zombies-2-1.6-apk-and-obb/Plants%20vs%20Zombies%202%201.6.2%20November.apk' \
+            -o "$apk"
+          unzip -p "$apk" 'lib/armeabi-v7a/libPVZ2.so' > "$library"
+          test -s "$library"
+          file "$library"
+          rm -f "$apk"
+
+      - name: Run bounded CFG and XRef analysis
+        env:
+          GAME_VERSION: ${{ inputs.game_version }}
+          ARCH_TAG: ${{ inputs.arch_tag }}
+          MAPPING_VERSION: ${{ inputs.mapping_version }}
+          RUN_DATE: ${{ steps.meta.outputs.run_date }}
+          OUTPUT_NAME: ${{ steps.meta.outputs.output_name }}
+        run: |
+          set -euo pipefail
+          python angr_auto_find.py "$RUNNER_TEMP/libPVZ2.so" \
+            --game-version "$GAME_VERSION" \
+            --arch-tag "$ARCH_TAG" \
+            --mapping-version "$MAPPING_VERSION" \
+            --date "$RUN_DATE" \
+            --format jsonl --fast --output "$OUTPUT_NAME"
+
+      - name: Upload report artifact
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: angr-mapping-${{ steps.meta.outputs.run_date }}
+          path: |
+            ${{ steps.meta.outputs.output_name }}
+          if-no-files-found: ignore
+          retention-days: 14
+
+      - name: Commit generated mapping
+        if: success()
+        env:
+          OUTPUT_NAME: ${{ steps.meta.outputs.output_name }}
+        run: |
+          set -euo pipefail
+          test -s "$OUTPUT_NAME"
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add "$OUTPUT_NAME"
+          if git diff --cached --quiet; then
+            echo 'Mapping is unchanged; no commit needed.'
+          else
+            git commit -m "Add angr mapping ${OUTPUT_NAME}"
+            git push origin "HEAD:${GITHUB_REF_NAME}"
+          fi
+
+      - name: Remove downloaded binary
+        if: always()
+        run: rm -f "$RUNNER_TEMP/pvz2.apk" "$RUNNER_TEMP/libPVZ2.so"
