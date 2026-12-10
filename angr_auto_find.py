@@ -24,7 +24,7 @@ def parse_address(value):
 def xref_code(project, cfg, instruction_addr, mapped_base, context=2):
     """Return a small disassembly window around the instruction producing an XREF."""
     try:
-        node = cfg.model.get_any_node(instruction_addr)
+        node = cfg.model.get_any_node(instruction_addr, anyaddr=True)
         if node is None or node.size <= 0:
             return []
         block = project.factory.block(node.addr, size=node.size)
@@ -144,6 +144,7 @@ def main():
         "string_anchor_count": len(anchors),
         "xref_count": len(records),
         "function_candidate_count": len(functions),
+        "xref_code_window_count": sum(bool(record["xref_code"]) for record in records),
     }
 
     output_stem = args.output or Path("mapping-{}-{}-{}-{}-angr-xrefs".format(
@@ -168,6 +169,7 @@ def main():
             path.write_text(json.dumps(result, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
         else:
             fields = ("record_type", "file_name", "game_version", "mapping_version", "date",
+                      "xref_code_window_count",
                       "keyword", "string_elf_vaddr", "xref_instruction_elf_vaddr", "xref_type",
                       "function_elf_vaddr", "function_name", "xref_code")
             with path.open("w", newline="", encoding="utf-8") as stream:

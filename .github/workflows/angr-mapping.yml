@@ -93,6 +93,22 @@ jobs:
             --mapping-version "$MAPPING_VERSION" \
             --date "$RUN_DATE" \
             --format all --fast --output "$OUTPUT_STEM"
+          python - <<'PY'
+          import csv, json, os, pathlib
+          stem = pathlib.Path(os.environ["OUTPUT_STEM"])
+          report = json.loads(stem.with_suffix(".json").read_text(encoding="utf-8"))
+          xrefs = report["xrefs"]
+          assert xrefs, "No XRefs were found; refusing to publish an empty mapping"
+          code_windows = sum(bool(row.get("xref_code")) for row in xrefs)
+          assert code_windows, "No XRef Code windows were generated"
+          with stem.with_suffix(".jsonl").open(encoding="utf-8") as stream:
+              jsonl_rows = [json.loads(line) for line in stream if line.strip()]
+          jsonl_xrefs = [row for row in jsonl_rows if row.get("record_type") == "xref"]
+          with stem.with_suffix(".csv").open(newline="", encoding="utf-8") as stream:
+              csv_xrefs = [row for row in csv.DictReader(stream) if row.get("record_type") == "xref"]
+          assert len(jsonl_xrefs) == len(csv_xrefs) == len(xrefs), "Export formats disagree on XRef count"
+          print(f"Validated {len(xrefs)} XRefs and {code_windows} non-empty XRef Code windows")
+          PY
 
       - name: Upload mapping artifacts
         if: always()
