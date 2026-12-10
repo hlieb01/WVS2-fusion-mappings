@@ -1,44 +1,177 @@
 #!/usr/bin/env python3
-"""Angr triage scaffold for a lawfully obtained ARM64 binary.
+"""Static triage and optional bounded symbolic exploration with angr.
 
-This performs CFG recovery and keyword cross-reference triage. To symbolically
-execute a suspected routine, pass its address and provide a realistic state/input
-model; generic whole-program symbolic execution is not practical.
+The output contains only mapping metadata and disassembly excerpts, never the
+analyzed binary. Function names are hypotheses until manually verified.
 """
 import argparse
+import csv
+from datetime import date
+import hashlib
+import json
+from pathlib import Path
+
 import angr
 
-KEYWORDS = (b"Peashooter", b"Sun")
+DEFAULT_KEYWORDS = (b"Peashooter", b"Sun")
+
+
+def parse_address(value):
+    return int(value, 0)
+
+
+def xref_code(project, cfg, instruction_addr, mapped_base, context=2):
+    """Return a small disassembly window around the instruction producing an XREF."""
+    try:
+        node = cfg.model.get_any_node(instruction_addr)
+        if node is None or node.size <= 0:
+            return []
+        block = project.factory.block(node.addr, size=node.size)
+        instructions = block.capstone.insns
+        match = next((i for i, ins in enumerate(instructions)
+                      if ins.address == instruction_addr), None)
+        if match is None:
+            return []
+        lo = max(0, match - context)
+        hi = min(len(instructions), match + context + 1)
+        return [{
+            "elf_vaddr": hex(int(ins.address) - mapped_base),
+            "assembly": "{} {}".format(ins.mnemonic, ins.op_str).strip(),
+            "is_xref_instruction": ins.address == instruction_addr,
+        } for ins in instructions[lo:hi]]
+    except Exception as exc:
+        return [{"error": "disassembly unavailable: {}".format(type(exc).__name__)}]
+
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument("binary", help="path to a user-supplied binary (not included)")
-    parser.add_argument("--base-addr", type=lambda x: int(x, 0), default=None, help="load base address")
-    parser.add_argument("--entry", type=lambda x: int(x, 0), help="optional routine address for symbolic exploration")
-    parser.add_argument("--steps", type=int, default=200, help="maximum simulation steps")
+    parser.add_argument("binary", help="path to a user-supplied ELF file")
+    parser.add_argument("--base-addr", type=parse_address, default=None, help="optional load base")
+    parser.add_argument("--entry", type=parse_address, help="ELF virtual address for symbolic exploration")
+    parser.add_argument("--steps", type=int, default=200, help="maximum symbolic exploration steps")
+    parser.add_argument("--keyword", action="append", help="string keyword to find; may be repeated")
+    parser.add_argument("--game-version", default="unknown", help="game build label used in output filename")
+    parser.add_argument("--arch-tag", default=None, help="filename architecture label, e.g. armeabi-v7a")
+    parser.add_argument("--mapping-version", default="v1", help="mapping dataset version")
+    parser.add_argument("--date", default=date.today().isoformat(), help="mapping date YYYY-MM-DD")
+    parser.add_argument("--format", choices=("jsonl", "json", "csv"), default="jsonl")
+    parser.add_argument("--output", type=Path, help="output path; defaults to mapping-<date>-<game>-<arch>-<version>.<format>")
+    parser.add_argument("--fast", action="store_true", help="scan executable sections only; skip indirect-jump resolution")
     args = parser.parse_args()
 
-    project = angr.Project(args.binary, auto_load_libs=False, main_opts={"base_addr": args.base_addr} if args.base_addr is not None else {})
-    cfg = project.analyses.CFGFast(normalize=True, data_references=True)
-    strings = []
-    for keyword in KEYWORDS:
-        for address in project.loader.main_object.memory.find(keyword):
-            strings.append((address, keyword))
-    print("Recovered {} functions".format(len(cfg.kb.functions)))
-    for address, string in strings:
-        print("keyword at {:#x}: {!r}".format(address, string))
-        for xref in cfg.kb.xrefs.get_xrefs_by_dst(address):
+    binary = Path(args.binary)
+    if not binary.is_file():
+        parser.error("binary path does not exist")
+    data = binary.read_bytes()
+    keywords = [x.encode("utf-8") for x in args.keyword] if args.keyword else list(DEFAULT_KEYWORDS)
+    project = angr.Project(str(binary), auto_load_libs=False,
+                           main_opts={"base_addr": args.base_addr} if args.base_addr is not None else {})
+    obj = project.loader.main_object
+    mapped_base = int(obj.mapped_base)
+    arch_tag = args.arch_tag or project.arch.name.lower()
+
+    anchors = []
+    for keyword in keywords:
+        for raw_address in obj.memory.find(keyword):
+            anchors.append({
+                "keyword": keyword.decode("utf-8", "replace"),
+                "elf_vaddr": hex(int(raw_address)),
+                "mapped_address": hex(int(raw_address) + mapped_base),
+            })
+    print("Found {} raw string anchors; starting CFG".format(len(anchors)), flush=True)
+
+    cfg_options = {"normalize": False, "data_references": True,
+                   "cross_references": True, "start_at_entry": True}
+    if args.fast:
+        regions = [(int(s.min_addr), int(s.max_addr)) for s in obj.sections
+                   if getattr(s, "is_executable", False)]
+        cfg_options.update({"regions": regions, "resolve_indirect_jumps": False,
+                            "function_prologues": False, "eh_frame": False,
+                            "exceptions": False, "force_complete_scan": False})
+    cfg = project.analyses.CFGFast(**cfg_options)
+    print("Recovered {} functions".format(len(cfg.kb.functions)), flush=True)
+
+    records = []
+    functions = {}
+    for anchor in anchors:
+        destination = int(anchor["mapped_address"], 16)
+        for xref in cfg.kb.xrefs.get_xrefs_by_dst(destination):
             function = cfg.kb.functions.floor_func(xref.ins_addr)
+            function_vaddr = int(function.addr) - mapped_base if function is not None else None
+            record = {
+                "record_type": "xref",
+                "keyword": anchor["keyword"],
+                "string_elf_vaddr": anchor["elf_vaddr"],
+                "xref_instruction_elf_vaddr": hex(int(xref.ins_addr) - mapped_base),
+                "xref_type": str(getattr(xref, "type", "data")),
+                "function_elf_vaddr": hex(function_vaddr) if function_vaddr is not None else None,
+                "function_name": function.name if function is not None else None,
+                "xref_code": xref_code(project, cfg, int(xref.ins_addr), mapped_base),
+            }
+            records.append(record)
             if function is not None:
-                print("  xref from {:#x} in {} at {:#x}".format(xref.ins_addr, function.name, function.addr))
+                functions[function_vaddr] = function.name
+            print("XREF {} -> {} {}".format(anchor["elf_vaddr"],
+                  record["xref_instruction_elf_vaddr"], record["function_name"] or ""), flush=True)
+
+    metadata = {
+        "record_type": "metadata",
+        "file_name": "mapping-{}-{}-{}-{}.{}".format(
+            args.date, args.game_version, arch_tag, args.mapping_version, args.format),
+        "target": {"file": binary.name, "size_bytes": len(data),
+                   "sha256": hashlib.sha256(data).hexdigest(),
+                   "architecture": str(project.arch), "arch_tag": arch_tag,
+                   "mapped_base": hex(mapped_base)},
+        "analysis": {"tool": "angr", "cfg_fast": True, "fast_mode": args.fast,
+                     "data_references": True, "cross_references": True,
+                     "xref_code_included": True},
+        "game_version": args.game_version,
+        "mapping_version": args.mapping_version,
+        "date": args.date,
+        "string_anchor_count": len(anchors),
+        "xref_count": len(records),
+        "function_candidate_count": len(functions),
+    }
+    path = args.output or Path(metadata["file_name"])
+    path.parent.mkdir(parents=True, exist_ok=True)
+
+    if args.format == "jsonl":
+        rows = [metadata]
+        rows.extend({"record_type": "string_anchor", **anchor} for anchor in anchors)
+        rows.extend(records)
+        path.write_text("".join(json.dumps(row, ensure_ascii=False) + "\n" for row in rows), encoding="utf-8")
+    elif args.format == "json":
+        result = {**metadata, "string_anchors": anchors, "xrefs": records,
+                  "function_candidates": [{"elf_vaddr": hex(a), "name": n}
+                                          for a, n in sorted(functions.items())]}
+        path.write_text(json.dumps(result, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    else:
+        fields = ("record_type", "game_version", "mapping_version", "date", "keyword",
+                  "string_elf_vaddr", "xref_instruction_elf_vaddr", "xref_type",
+                  "function_elf_vaddr", "function_name", "xref_code")
+        with path.open("w", newline="", encoding="utf-8") as stream:
+            writer = csv.DictWriter(stream, fieldnames=fields)
+            writer.writeheader()
+            writer.writerow(metadata)
+            for anchor in anchors:
+                writer.writerow({"record_type": "string_anchor", "game_version": args.game_version,
+                                 "mapping_version": args.mapping_version, "date": args.date,
+                                 "keyword": anchor["keyword"], "string_elf_vaddr": anchor["elf_vaddr"]})
+            for record in records:
+                writer.writerow({**record, "game_version": args.game_version,
+                                 "mapping_version": args.mapping_version, "date": args.date,
+                                 "xref_code": json.dumps(record["xref_code"], ensure_ascii=False)})
+    print("Wrote {}".format(path), flush=True)
 
     if args.entry is not None:
-        state = project.factory.blank_state(addr=args.entry)
+        entry = args.entry + mapped_base
+        state = project.factory.blank_state(addr=entry)
         simgr = project.factory.simulation_manager(state)
-        simgr.explore(n= args.steps)
+        simgr.explore(n=args.steps)
         print("symbolic exploration from {:#x}: active={}, deadended={}, errored={}".format(
-            args.entry, len(simgr.active), len(simgr.deadended), len(simgr.errored)))
-        print("Supply a routine-specific state, memory constraints, and success/failure predicates for meaningful results.")
+            args.entry, len(simgr.active), len(simgr.deadended), len(simgr.errored)), flush=True)
+        print("Provide a routine-specific input/state and success predicate to interpret behavior.", flush=True)
+
 
 if __name__ == "__main__":
     main()
