@@ -1,15 +1,16 @@
 # WVS2 Fusion mappings
 
-Open-source reverse-engineering notes and analysis helpers for documenting ARM64 program structure. This repository contains tools and mapping metadata only. Do not commit proprietary binaries, original EA assets, or copyrighted game content. Obtain any binary analyzed with these tools lawfully and keep it outside version control.
+Открытые заметки и инструменты для документирования структуры ARM-библиотеки. Здесь хранятся только исходный код анализаторов и текстовые записи адресов/символов. Не добавляйте APK, OBB, `.so`, оригинальные ассеты или другие защищённые игровые данные.
 
 ## Tools
 
-- `ghidra_auto_map.py` — Ghidra Jython script that searches selected strings and reports references to containing functions. Run it from Ghidra's Script Manager with the target program open.
-- `angr_auto_find.py` — angr helper that loads a user-supplied binary and starts a CFG-based analysis, then reports functions with selected keyword strings. Concrete symbolic execution needs a user-supplied entry/target address and input model.
-- `mappings_arm64.json` — initially empty mapping document.
+- `ghidra_auto_map.py` — скрипт Ghidra Jython. Ищет строки `Peashooter` и `Sun`, затем выводит ссылки на содержащие их функции.
+- `angr_auto_find.py` — скрипт angr. Выполняет CFG-анализ и показывает функции со ссылками на найденные строки. Для символьного исследования конкретной функции укажите адрес `--entry`.
+- `mappings_arm64.json` — заготовка для ARM64.
+- `mappings_armeabi-v7a.json` — файл адресов/символов 32-битной ARMv7-библиотеки, если он присутствует. Адреса привязаны к конкретной сборке и могут измениться в другой версии.
 
-Use `python -m pip install angr` in a dedicated environment for the angr helper. Ghidra scripts use Ghidra's bundled Jython and API.
+Установите `angr` в отдельное Python-окружение. Скрипты Ghidra запускаются из Script Manager при открытой программе. Бинарники для анализа должны оставаться вне репозитория; используйте только файлы, которые вы вправе анализировать.
 
 ## Formats
 
-Mappings must contain addresses, names, confidence, and provenance where known. Asset pipeline guidance: store audio as `.opus` and images as `.webp`; this repository should contain no extracted assets.
+Маппинги должны содержать адреса, имена, уровень уверенности и источник, если они известны. Для будущих собственных медиафайлов проекта предпочитайте Opus (`.opus`) для аудио и WebP (`.webp`) для изображений.

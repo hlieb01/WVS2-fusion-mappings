@@ -1,0 +1,590 @@
+{
+  "schema_version": 1,
+  "target": {
+    "file": "libPVZ2.so",
+    "abi": "armeabi-v7a",
+    "architecture": "ARM",
+    "elf_class": 32,
+    "endianness": "little",
+    "size_bytes": 13950396,
+    "sha256": "8b4aef4abf8f0dfd48223e64c488d9ce2f184938e42e935ff5baaaadbf81a7dc"
+  },
+  "source": {
+    "archive_item": "https://archive.org/details/plants-vs-zombies-2-1.6-apk-and-obb",
+    "apk": "Plants vs Zombies 2 1.6.2 November.apk"
+  },
+  "analysis": {
+    "method": "ELF printable-string extraction with pyelftools section mapping; symbol-name strings excluded",
+    "function_xrefs_resolved": false,
+    "note": "These entries are data/string anchors, not function entry points. Full angr CFGFast exceeded the 10-minute analysis window; verify XREFs in Ghidra before assigning function behavior."
+  },
+  "string_anchors": [
+    {
+      "label": "PlantType",
+      "kind": "string_anchor",
+      "file_offset": "0xc67277",
+      "confidence": "anchor_only",
+      "function_xrefs": null,
+      "section": ".rodata",
+      "elf_vaddr": "0xc67277"
+    },
+    {
+      "label": "ZombieType",
+      "kind": "string_anchor",
+      "file_offset": "0xc675da",
+      "confidence": "anchor_only",
+      "function_xrefs": null,
+      "section": ".rodata",
+      "elf_vaddr": "0xc675da"
+    },
+    {
+      "label": "PeashooterProps",
+      "kind": "string_anchor",
+      "file_offset": "0xc67a2f",
+      "confidence": "anchor_only",
+      "function_xrefs": null,
+      "section": ".rodata",
+      "elf_vaddr": "0xc67a2f"
+    },
+    {
+      "label": "peashooter",
+      "kind": "string_anchor",
+      "file_offset": "0xc67f0f",
+      "confidence": "anchor_only",
+      "function_xrefs": null,
+      "section": ".rodata",
+      "elf_vaddr": "0xc67f0f"
+    },
+    {
+      "label": "RtWeakPtr<PlantType>",
+      "kind": "string_anchor",
+      "file_offset": "0xc6b3eb",
+      "confidence": "anchor_only",
+      "function_xrefs": null,
+      "section": ".rodata",
+      "elf_vaddr": "0xc6b3eb"
+    },
+    {
+      "label": "PlantTypeName",
+      "kind": "string_anchor",
+      "file_offset": "0xc6b553",
+      "confidence": "anchor_only",
+      "function_xrefs": null,
+      "section": ".rodata",
+      "elf_vaddr": "0xc6b553"
+    },
+    {
+      "label": "m_freePlantTypes",
+      "kind": "string_anchor",
+      "file_offset": "0xc6bfd4",
+      "confidence": "anchor_only",
+      "function_xrefs": null,
+      "section": ".rodata",
+      "elf_vaddr": "0xc6bfd4"
+    },
+    {
+      "label": "m_loadedPlantTypes",
+      "kind": "string_anchor",
+      "file_offset": "0xc6bfe5",
+      "confidence": "anchor_only",
+      "function_xrefs": null,
+      "section": ".rodata",
+      "elf_vaddr": "0xc6bfe5"
+    },
+    {
+      "label": "MaxPlantTypes",
+      "kind": "string_anchor",
+      "file_offset": "0xc6c083",
+      "confidence": "anchor_only",
+      "function_xrefs": null,
+      "section": ".rodata",
+      "elf_vaddr": "0xc6c083"
+    },
+    {
+      "label": "Armor3ZombieTypeName",
+      "kind": "string_anchor",
+      "file_offset": "0xc6c84c",
+      "confidence": "anchor_only",
+      "function_xrefs": null,
+      "section": ".rodata",
+      "elf_vaddr": "0xc6c84c"
+    },
+    {
+      "label": "RtWeakPtr<ZombieType>",
+      "kind": "string_anchor",
+      "file_offset": "0xc6d33c",
+      "confidence": "anchor_only",
+      "function_xrefs": null,
+      "section": ".rodata",
+      "elf_vaddr": "0xc6d33c"
+    },
+    {
+      "label": "PlantTypeOrder",
+      "kind": "string_anchor",
+      "file_offset": "0xc6e396",
+      "confidence": "anchor_only",
+      "function_xrefs": null,
+      "section": ".rodata",
+      "elf_vaddr": "0xc6e396"
+    },
+    {
+      "label": "PlantTypeToSpawn",
+      "kind": "string_anchor",
+      "file_offset": "0xc6efdd",
+      "confidence": "anchor_only",
+      "function_xrefs": null,
+      "section": ".rodata",
+      "elf_vaddr": "0xc6efdd"
+    },
+    {
+      "label": "ZombieTypeName",
+      "kind": "string_anchor",
+      "file_offset": "0xc6f082",
+      "confidence": "anchor_only",
+      "function_xrefs": null,
+      "section": ".rodata",
+      "elf_vaddr": "0xc6f082"
+    },
+    {
+      "label": "Peashooter",
+      "kind": "string_anchor",
+      "file_offset": "0xc7289d",
+      "confidence": "anchor_only",
+      "function_xrefs": null,
+      "section": ".rodata",
+      "elf_vaddr": "0xc7289d"
+    },
+    {
+      "label": "RESFILE_PACKAGES_PLANTTYPES",
+      "kind": "string_anchor",
+      "file_offset": "0xc73dff",
+      "confidence": "anchor_only",
+      "function_xrefs": null,
+      "section": ".rodata",
+      "elf_vaddr": "0xc73dff"
+    },
+    {
+      "label": "RESFILE_PACKAGES_ZOMBIETYPES",
+      "kind": "string_anchor",
+      "file_offset": "0xc73e28",
+      "confidence": "anchor_only",
+      "function_xrefs": null,
+      "section": ".rodata",
+      "elf_vaddr": "0xc73e28"
+    },
+    {
+      "label": "ForceUnloadPlantType",
+      "kind": "string_anchor",
+      "file_offset": "0xc7493b",
+      "confidence": "anchor_only",
+      "function_xrefs": null,
+      "section": ".rodata",
+      "elf_vaddr": "0xc7493b"
+    },
+    {
+      "label": "Warning: Non-PlantType object in table (type: %s, RTID: %s)!",
+      "kind": "string_anchor",
+      "file_offset": "0xc74af6",
+      "confidence": "anchor_only",
+      "function_xrefs": null,
+      "section": ".rodata",
+      "elf_vaddr": "0xc74af6"
+    },
+    {
+      "label": "ERROR: Empty TypeName on PlantType object %s!",
+      "kind": "string_anchor",
+      "file_offset": "0xc74b34",
+      "confidence": "anchor_only",
+      "function_xrefs": null,
+      "section": ".rodata",
+      "elf_vaddr": "0xc74b34"
+    },
+    {
+      "label": "ERROR: Duplicate TypeName on PlantType object (First RTID: %s, Duplicate RTID: %s)!",
+      "kind": "string_anchor",
+      "file_offset": "0xc74b63",
+      "confidence": "anchor_only",
+      "function_xrefs": null,
+      "section": ".rodata",
+      "elf_vaddr": "0xc74b63"
+    },
+    {
+      "label": "PlantTypes",
+      "kind": "string_anchor",
+      "file_offset": "0xc74cbd",
+      "confidence": "anchor_only",
+      "function_xrefs": null,
+      "section": ".rodata",
+      "elf_vaddr": "0xc74cbd"
+    },
+    {
+      "label": "Warning: Non-ZombieType object in table (type: %s, RTID: %s)!",
+      "kind": "string_anchor",
+      "file_offset": "0xc74cc8",
+      "confidence": "anchor_only",
+      "function_xrefs": null,
+      "section": ".rodata",
+      "elf_vaddr": "0xc74cc8"
+    },
+    {
+      "label": "ERROR: Empty TypeName on ZombieType object %s!",
+      "kind": "string_anchor",
+      "file_offset": "0xc74d07",
+      "confidence": "anchor_only",
+      "function_xrefs": null,
+      "section": ".rodata",
+      "elf_vaddr": "0xc74d07"
+    },
+    {
+      "label": "ERROR: Duplicate TypeName on ZombieType object (First RTID: %s, Duplicate RTID: %s)!",
+      "kind": "string_anchor",
+      "file_offset": "0xc74d37",
+      "confidence": "anchor_only",
+      "function_xrefs": null,
+      "section": ".rodata",
+      "elf_vaddr": "0xc74d37"
+    },
+    {
+      "label": "ZombieTypes",
+      "kind": "string_anchor",
+      "file_offset": "0xc74ee5",
+      "confidence": "anchor_only",
+      "function_xrefs": null,
+      "section": ".rodata",
+      "elf_vaddr": "0xc74ee5"
+    },
+    {
+      "label": "VerifyPlantTypes",
+      "kind": "string_anchor",
+      "file_offset": "0xc75332",
+      "confidence": "anchor_only",
+      "function_xrefs": null,
+      "section": ".rodata",
+      "elf_vaddr": "0xc75332"
+    },
+    {
+      "label": "VerifyZombieTypes",
+      "kind": "string_anchor",
+      "file_offset": "0xc75343",
+      "confidence": "anchor_only",
+      "function_xrefs": null,
+      "section": ".rodata",
+      "elf_vaddr": "0xc75343"
+    },
+    {
+      "label": "DropperZombieType",
+      "kind": "string_anchor",
+      "file_offset": "0xc7578a",
+      "confidence": "anchor_only",
+      "function_xrefs": null,
+      "section": ".rodata",
+      "elf_vaddr": "0xc7578a"
+    },
+    {
+      "label": "AffectedZombieTypes",
+      "kind": "string_anchor",
+      "file_offset": "0xc76793",
+      "confidence": "anchor_only",
+      "function_xrefs": null,
+      "section": ".rodata",
+      "elf_vaddr": "0xc76793"
+    },
+    {
+      "label": "m_affectedZombieTypes",
+      "kind": "string_anchor",
+      "file_offset": "0xc776db",
+      "confidence": "anchor_only",
+      "function_xrefs": null,
+      "section": ".rodata",
+      "elf_vaddr": "0xc776db"
+    },
+    {
+      "label": "PlantPeashooter",
+      "kind": "string_anchor",
+      "file_offset": "0xc77dca",
+      "confidence": "anchor_only",
+      "function_xrefs": null,
+      "section": ".rodata",
+      "elf_vaddr": "0xc77dca"
+    },
+    {
+      "label": "PeashooterPlantfood",
+      "kind": "string_anchor",
+      "file_offset": "0xc77dda",
+      "confidence": "anchor_only",
+      "function_xrefs": null,
+      "section": ".rodata",
+      "elf_vaddr": "0xc77dda"
+    },
+    {
+      "label": "PlantTypePowerPlant",
+      "kind": "string_anchor",
+      "file_offset": "0xc77ec7",
+      "confidence": "anchor_only",
+      "function_xrefs": null,
+      "section": ".rodata",
+      "elf_vaddr": "0xc77ec7"
+    },
+    {
+      "label": "addFirstPeashooter",
+      "kind": "string_anchor",
+      "file_offset": "0xc79208",
+      "confidence": "anchor_only",
+      "function_xrefs": null,
+      "section": ".rodata",
+      "elf_vaddr": "0xc79208"
+    },
+    {
+      "label": "addSecondPeashooter",
+      "kind": "string_anchor",
+      "file_offset": "0xc7921b",
+      "confidence": "anchor_only",
+      "function_xrefs": null,
+      "section": ".rodata",
+      "elf_vaddr": "0xc7921b"
+    },
+    {
+      "label": "m_plantType",
+      "kind": "string_anchor",
+      "file_offset": "0xc7ab0d",
+      "confidence": "anchor_only",
+      "function_xrefs": null,
+      "section": ".rodata",
+      "elf_vaddr": "0xc7ab0d"
+    },
+    {
+      "label": "m_chosenZombieTypes",
+      "kind": "string_anchor",
+      "file_offset": "0xc7b134",
+      "confidence": "anchor_only",
+      "function_xrefs": null,
+      "section": ".rodata",
+      "elf_vaddr": "0xc7b134"
+    },
+    {
+      "label": "BasicZombieTypeName",
+      "kind": "string_anchor",
+      "file_offset": "0xc7b7ad",
+      "confidence": "anchor_only",
+      "function_xrefs": null,
+      "section": ".rodata",
+      "elf_vaddr": "0xc7b7ad"
+    },
+    {
+      "label": "FlagZombieTypeName",
+      "kind": "string_anchor",
+      "file_offset": "0xc7b7c1",
+      "confidence": "anchor_only",
+      "function_xrefs": null,
+      "section": ".rodata",
+      "elf_vaddr": "0xc7b7c1"
+    },
+    {
+      "label": "Armor1ZombieTypeName",
+      "kind": "string_anchor",
+      "file_offset": "0xc7b7d4",
+      "confidence": "anchor_only",
+      "function_xrefs": null,
+      "section": ".rodata",
+      "elf_vaddr": "0xc7b7d4"
+    },
+    {
+      "label": "Armor2ZombieTypeName",
+      "kind": "string_anchor",
+      "file_offset": "0xc7b7e9",
+      "confidence": "anchor_only",
+      "function_xrefs": null,
+      "section": ".rodata",
+      "elf_vaddr": "0xc7b7e9"
+    },
+    {
+      "label": "m_peashooterCount",
+      "kind": "string_anchor",
+      "file_offset": "0xc7caf5",
+      "confidence": "anchor_only",
+      "function_xrefs": null,
+      "section": ".rodata",
+      "elf_vaddr": "0xc7caf5"
+    },
+    {
+      "label": "TutorialPeashooterDeathModule",
+      "kind": "string_anchor",
+      "file_offset": "0xc7cb71",
+      "confidence": "anchor_only",
+      "function_xrefs": null,
+      "section": ".rodata",
+      "elf_vaddr": "0xc7cb71"
+    },
+    {
+      "label": "TutorialPeashooterDeathProperties",
+      "kind": "string_anchor",
+      "file_offset": "0xc7cb8f",
+      "confidence": "anchor_only",
+      "function_xrefs": null,
+      "section": ".rodata",
+      "elf_vaddr": "0xc7cb8f"
+    },
+    {
+      "label": "m_zombieTypePtr",
+      "kind": "string_anchor",
+      "file_offset": "0xc7e03f",
+      "confidence": "anchor_only",
+      "function_xrefs": null,
+      "section": ".rodata",
+      "elf_vaddr": "0xc7e03f"
+    },
+    {
+      "label": "m_zombieType",
+      "kind": "string_anchor",
+      "file_offset": "0xc7e08a",
+      "confidence": "anchor_only",
+      "function_xrefs": null,
+      "section": ".rodata",
+      "elf_vaddr": "0xc7e08a"
+    },
+    {
+      "label": "RtWeakPtr<const PlantType>",
+      "kind": "string_anchor",
+      "file_offset": "0xc7ea11",
+      "confidence": "anchor_only",
+      "function_xrefs": null,
+      "section": ".rodata",
+      "elf_vaddr": "0xc7ea11"
+    },
+    {
+      "label": "RtWeakPtr<const ZombieType>",
+      "kind": "string_anchor",
+      "file_offset": "0xc7ea42",
+      "confidence": "anchor_only",
+      "function_xrefs": null,
+      "section": ".rodata",
+      "elf_vaddr": "0xc7ea42"
+    },
+    {
+      "label": "zombieType_CmdPropertyGet",
+      "kind": "string_anchor",
+      "file_offset": "0xc8060d",
+      "confidence": "anchor_only",
+      "function_xrefs": null,
+      "section": ".rodata",
+      "elf_vaddr": "0xc8060d"
+    },
+    {
+      "label": "zombieType",
+      "kind": "string_anchor",
+      "file_offset": "0xc80627",
+      "confidence": "anchor_only",
+      "function_xrefs": null,
+      "section": ".rodata",
+      "elf_vaddr": "0xc80627"
+    },
+    {
+      "label": "m_capturedPlantType",
+      "kind": "string_anchor",
+      "file_offset": "0xc83c02",
+      "confidence": "anchor_only",
+      "function_xrefs": null,
+      "section": ".rodata",
+      "elf_vaddr": "0xc83c02"
+    },
+    {
+      "label": "UntargetablePlantTypes",
+      "kind": "string_anchor",
+      "file_offset": "0xc84de0",
+      "confidence": "anchor_only",
+      "function_xrefs": null,
+      "section": ".rodata",
+      "elf_vaddr": "0xc84de0"
+    },
+    {
+      "label": "DamagePropagationDelay",
+      "kind": "string_anchor",
+      "file_offset": "0xc854a8",
+      "confidence": "anchor_only",
+      "function_xrefs": null,
+      "section": ".rodata",
+      "elf_vaddr": "0xc854a8"
+    },
+    {
+      "label": "ZombieStats",
+      "kind": "string_anchor",
+      "file_offset": "0xc857bf",
+      "confidence": "anchor_only",
+      "function_xrefs": null,
+      "section": ".rodata",
+      "elf_vaddr": "0xc857bf"
+    },
+    {
+      "label": "m_deferDamage",
+      "kind": "string_anchor",
+      "file_offset": "0xc859d5",
+      "confidence": "anchor_only",
+      "function_xrefs": null,
+      "section": ".rodata",
+      "elf_vaddr": "0xc859d5"
+    },
+    {
+      "label": "m_deferredDamage",
+      "kind": "string_anchor",
+      "file_offset": "0xc859e3",
+      "confidence": "anchor_only",
+      "function_xrefs": null,
+      "section": ".rodata",
+      "elf_vaddr": "0xc859e3"
+    },
+    {
+      "label": "m_sunCurrencyCollected",
+      "kind": "string_anchor",
+      "file_offset": "0xc85ac4",
+      "confidence": "anchor_only",
+      "function_xrefs": null,
+      "section": ".rodata",
+      "elf_vaddr": "0xc85ac4"
+    },
+    {
+      "label": "m_sunCurrencyClaimed",
+      "kind": "string_anchor",
+      "file_offset": "0xc85adb",
+      "confidence": "anchor_only",
+      "function_xrefs": null,
+      "section": ".rodata",
+      "elf_vaddr": "0xc85adb"
+    },
+    {
+      "label": "m_sunsClaimed",
+      "kind": "string_anchor",
+      "file_offset": "0xc85af0",
+      "confidence": "anchor_only",
+      "function_xrefs": null,
+      "section": ".rodata",
+      "elf_vaddr": "0xc85af0"
+    },
+    {
+      "label": "SunZombieLink",
+      "kind": "string_anchor",
+      "file_offset": "0xc85afe",
+      "confidence": "anchor_only",
+      "function_xrefs": null,
+      "section": ".rodata",
+      "elf_vaddr": "0xc85afe"
+    },
+    {
+      "label": "m_sunLinks",
+      "kind": "string_anchor",
+      "file_offset": "0xc85b18",
+      "confidence": "anchor_only",
+      "function_xrefs": null,
+      "section": ".rodata",
+      "elf_vaddr": "0xc85b18"
+    },
+    {
+      "label": "SpawnZombieTypes",
+      "kind": "string_anchor",
+      "file_offset": "0xc864a4",
+      "confidence": "anchor_only",
+      "function_xrefs": null,
+      "section": ".rodata",
+      "elf_vaddr": "0xc864a4"
+    }
+  ]
+}
