@@ -1,0 +1,1251 @@
+{
+  "record_type": "metadata",
+  "target": {
+    "file": "libPVZ2.so",
+    "size_bytes": 13950396,
+    "sha256": "8b4aef4abf8f0dfd48223e64c488d9ce2f184938e42e935ff5baaaadbf81a7dc",
+    "architecture": "<Arch ARMEL (LE)>",
+    "arch_tag": "armeabi-v7a",
+    "mapped_base": "0x400000"
+  },
+  "analysis": {
+    "tool": "angr",
+    "method": "angr-xrefs",
+    "cfg_fast": true,
+    "fast_mode": true,
+    "data_references": true,
+    "cross_references": true,
+    "xref_code_included": true,
+    "xref_code_field": "xref_code"
+  },
+  "game_version": "1.6.2",
+  "mapping_version": "v2",
+  "date": "2026-12-10",
+  "string_anchor_count": 88,
+  "xref_count": 56,
+  "function_candidate_count": 54,
+  "file_name": "mapping-2026-12-10-1.6.2-armeabi-v7a-v2-angr-xrefs.json",
+  "format": "json",
+  "string_anchors": [
+    {
+      "keyword": "Peashooter",
+      "elf_vaddr": "0xc67a2f",
+      "mapped_address": "0x1067a2f"
+    },
+    {
+      "keyword": "Peashooter",
+      "elf_vaddr": "0xc7289d",
+      "mapped_address": "0x107289d"
+    },
+    {
+      "keyword": "Peashooter",
+      "elf_vaddr": "0xc77dcf",
+      "mapped_address": "0x1077dcf"
+    },
+    {
+      "keyword": "Peashooter",
+      "elf_vaddr": "0xc77dda",
+      "mapped_address": "0x1077dda"
+    },
+    {
+      "keyword": "Peashooter",
+      "elf_vaddr": "0xc79210",
+      "mapped_address": "0x1079210"
+    },
+    {
+      "keyword": "Peashooter",
+      "elf_vaddr": "0xc79224",
+      "mapped_address": "0x1079224"
+    },
+    {
+      "keyword": "Peashooter",
+      "elf_vaddr": "0xc7cb79",
+      "mapped_address": "0x107cb79"
+    },
+    {
+      "keyword": "Peashooter",
+      "elf_vaddr": "0xc7cb97",
+      "mapped_address": "0x107cb97"
+    },
+    {
+      "keyword": "Sun",
+      "elf_vaddr": "0x3c189",
+      "mapped_address": "0x43c189"
+    },
+    {
+      "keyword": "Sun",
+      "elf_vaddr": "0x3c1e3",
+      "mapped_address": "0x43c1e3"
+    },
+    {
+      "keyword": "Sun",
+      "elf_vaddr": "0x3c24d",
+      "mapped_address": "0x43c24d"
+    },
+    {
+      "keyword": "Sun",
+      "elf_vaddr": "0x3c2b9",
+      "mapped_address": "0x43c2b9"
+    },
+    {
+      "keyword": "Sun",
+      "elf_vaddr": "0x3c30d",
+      "mapped_address": "0x43c30d"
+    },
+    {
+      "keyword": "Sun",
+      "elf_vaddr": "0x3c357",
+      "mapped_address": "0x43c357"
+    },
+    {
+      "keyword": "Sun",
+      "elf_vaddr": "0xc67664",
+      "mapped_address": "0x1067664"
+    },
+    {
+      "keyword": "Sun",
+      "elf_vaddr": "0xc67a20",
+      "mapped_address": "0x1067a20"
+    },
+    {
+      "keyword": "Sun",
+      "elf_vaddr": "0xc67bbf",
+      "mapped_address": "0x1067bbf"
+    },
+    {
+      "keyword": "Sun",
+      "elf_vaddr": "0xc68b84",
+      "mapped_address": "0x1068b84"
+    },
+    {
+      "keyword": "Sun",
+      "elf_vaddr": "0xc68b97",
+      "mapped_address": "0x1068b97"
+    },
+    {
+      "keyword": "Sun",
+      "elf_vaddr": "0xc690b7",
+      "mapped_address": "0x10690b7"
+    },
+    {
+      "keyword": "Sun",
+      "elf_vaddr": "0xc6936c",
+      "mapped_address": "0x106936c"
+    },
+    {
+      "keyword": "Sun",
+      "elf_vaddr": "0xc6939a",
+      "mapped_address": "0x106939a"
+    },
+    {
+      "keyword": "Sun",
+      "elf_vaddr": "0xc69869",
+      "mapped_address": "0x1069869"
+    },
+    {
+      "keyword": "Sun",
+      "elf_vaddr": "0xc69874",
+      "mapped_address": "0x1069874"
+    },
+    {
+      "keyword": "Sun",
+      "elf_vaddr": "0xc69881",
+      "mapped_address": "0x1069881"
+    },
+    {
+      "keyword": "Sun",
+      "elf_vaddr": "0xc69e17",
+      "mapped_address": "0x1069e17"
+    },
+    {
+      "keyword": "Sun",
+      "elf_vaddr": "0xc6a798",
+      "mapped_address": "0x106a798"
+    },
+    {
+      "keyword": "Sun",
+      "elf_vaddr": "0xc6a7ae",
+      "mapped_address": "0x106a7ae"
+    },
+    {
+      "keyword": "Sun",
+      "elf_vaddr": "0xc6ae61",
+      "mapped_address": "0x106ae61"
+    },
+    {
+      "keyword": "Sun",
+      "elf_vaddr": "0xc6ae86",
+      "mapped_address": "0x106ae86"
+    },
+    {
+      "keyword": "Sun",
+      "elf_vaddr": "0xc6ae9a",
+      "mapped_address": "0x106ae9a"
+    },
+    {
+      "keyword": "Sun",
+      "elf_vaddr": "0xc6aeb1",
+      "mapped_address": "0x106aeb1"
+    },
+    {
+      "keyword": "Sun",
+      "elf_vaddr": "0xc6edf2",
+      "mapped_address": "0x106edf2"
+    },
+    {
+      "keyword": "Sun",
+      "elf_vaddr": "0xc6fc68",
+      "mapped_address": "0x106fc68"
+    },
+    {
+      "keyword": "Sun",
+      "elf_vaddr": "0xc721fe",
+      "mapped_address": "0x10721fe"
+    },
+    {
+      "keyword": "Sun",
+      "elf_vaddr": "0xc7239d",
+      "mapped_address": "0x107239d"
+    },
+    {
+      "keyword": "Sun",
+      "elf_vaddr": "0xc723a9",
+      "mapped_address": "0x10723a9"
+    },
+    {
+      "keyword": "Sun",
+      "elf_vaddr": "0xc723b7",
+      "mapped_address": "0x10723b7"
+    },
+    {
+      "keyword": "Sun",
+      "elf_vaddr": "0xc728bc",
+      "mapped_address": "0x10728bc"
+    },
+    {
+      "keyword": "Sun",
+      "elf_vaddr": "0xc72910",
+      "mapped_address": "0x1072910"
+    },
+    {
+      "keyword": "Sun",
+      "elf_vaddr": "0xc74672",
+      "mapped_address": "0x1074672"
+    },
+    {
+      "keyword": "Sun",
+      "elf_vaddr": "0xc74683",
+      "mapped_address": "0x1074683"
+    },
+    {
+      "keyword": "Sun",
+      "elf_vaddr": "0xc748e2",
+      "mapped_address": "0x10748e2"
+    },
+    {
+      "keyword": "Sun",
+      "elf_vaddr": "0xc74a9f",
+      "mapped_address": "0x1074a9f"
+    },
+    {
+      "keyword": "Sun",
+      "elf_vaddr": "0xc75f3f",
+      "mapped_address": "0x1075f3f"
+    },
+    {
+      "keyword": "Sun",
+      "elf_vaddr": "0xc767ec",
+      "mapped_address": "0x10767ec"
+    },
+    {
+      "keyword": "Sun",
+      "elf_vaddr": "0xc767fc",
+      "mapped_address": "0x10767fc"
+    },
+    {
+      "keyword": "Sun",
+      "elf_vaddr": "0xc76918",
+      "mapped_address": "0x1076918"
+    },
+    {
+      "keyword": "Sun",
+      "elf_vaddr": "0xc7693a",
+      "mapped_address": "0x107693a"
+    },
+    {
+      "keyword": "Sun",
+      "elf_vaddr": "0xc76961",
+      "mapped_address": "0x1076961"
+    },
+    {
+      "keyword": "Sun",
+      "elf_vaddr": "0xc76977",
+      "mapped_address": "0x1076977"
+    },
+    {
+      "keyword": "Sun",
+      "elf_vaddr": "0xc7698f",
+      "mapped_address": "0x107698f"
+    },
+    {
+      "keyword": "Sun",
+      "elf_vaddr": "0xc769aa",
+      "mapped_address": "0x10769aa"
+    },
+    {
+      "keyword": "Sun",
+      "elf_vaddr": "0xc76d7c",
+      "mapped_address": "0x1076d7c"
+    },
+    {
+      "keyword": "Sun",
+      "elf_vaddr": "0xc78451",
+      "mapped_address": "0x1078451"
+    },
+    {
+      "keyword": "Sun",
+      "elf_vaddr": "0xc78462",
+      "mapped_address": "0x1078462"
+    },
+    {
+      "keyword": "Sun",
+      "elf_vaddr": "0xc7857a",
+      "mapped_address": "0x107857a"
+    },
+    {
+      "keyword": "Sun",
+      "elf_vaddr": "0xc79f56",
+      "mapped_address": "0x1079f56"
+    },
+    {
+      "keyword": "Sun",
+      "elf_vaddr": "0xc79f5e",
+      "mapped_address": "0x1079f5e"
+    },
+    {
+      "keyword": "Sun",
+      "elf_vaddr": "0xc7be92",
+      "mapped_address": "0x107be92"
+    },
+    {
+      "keyword": "Sun",
+      "elf_vaddr": "0xc7beaf",
+      "mapped_address": "0x107beaf"
+    },
+    {
+      "keyword": "Sun",
+      "elf_vaddr": "0xc7bec5",
+      "mapped_address": "0x107bec5"
+    },
+    {
+      "keyword": "Sun",
+      "elf_vaddr": "0xc7bf01",
+      "mapped_address": "0x107bf01"
+    },
+    {
+      "keyword": "Sun",
+      "elf_vaddr": "0xc7bf1a",
+      "mapped_address": "0x107bf1a"
+    },
+    {
+      "keyword": "Sun",
+      "elf_vaddr": "0xc7bf7b",
+      "mapped_address": "0x107bf7b"
+    },
+    {
+      "keyword": "Sun",
+      "elf_vaddr": "0xc7bf8c",
+      "mapped_address": "0x107bf8c"
+    },
+    {
+      "keyword": "Sun",
+      "elf_vaddr": "0xc7bfa1",
+      "mapped_address": "0x107bfa1"
+    },
+    {
+      "keyword": "Sun",
+      "elf_vaddr": "0xc7bfed",
+      "mapped_address": "0x107bfed"
+    },
+    {
+      "keyword": "Sun",
+      "elf_vaddr": "0xc7c306",
+      "mapped_address": "0x107c306"
+    },
+    {
+      "keyword": "Sun",
+      "elf_vaddr": "0xc7c32b",
+      "mapped_address": "0x107c32b"
+    },
+    {
+      "keyword": "Sun",
+      "elf_vaddr": "0xc7c342",
+      "mapped_address": "0x107c342"
+    },
+    {
+      "keyword": "Sun",
+      "elf_vaddr": "0xc7c398",
+      "mapped_address": "0x107c398"
+    },
+    {
+      "keyword": "Sun",
+      "elf_vaddr": "0xc7c3aa",
+      "mapped_address": "0x107c3aa"
+    },
+    {
+      "keyword": "Sun",
+      "elf_vaddr": "0xc7c3b9",
+      "mapped_address": "0x107c3b9"
+    },
+    {
+      "keyword": "Sun",
+      "elf_vaddr": "0xc7c3c6",
+      "mapped_address": "0x107c3c6"
+    },
+    {
+      "keyword": "Sun",
+      "elf_vaddr": "0xc7c3d7",
+      "mapped_address": "0x107c3d7"
+    },
+    {
+      "keyword": "Sun",
+      "elf_vaddr": "0xc7c3e9",
+      "mapped_address": "0x107c3e9"
+    },
+    {
+      "keyword": "Sun",
+      "elf_vaddr": "0xc7c3f9",
+      "mapped_address": "0x107c3f9"
+    },
+    {
+      "keyword": "Sun",
+      "elf_vaddr": "0xc7c410",
+      "mapped_address": "0x107c410"
+    },
+    {
+      "keyword": "Sun",
+      "elf_vaddr": "0xc7d6c7",
+      "mapped_address": "0x107d6c7"
+    },
+    {
+      "keyword": "Sun",
+      "elf_vaddr": "0xc7e214",
+      "mapped_address": "0x107e214"
+    },
+    {
+      "keyword": "Sun",
+      "elf_vaddr": "0xc85390",
+      "mapped_address": "0x1085390"
+    },
+    {
+      "keyword": "Sun",
+      "elf_vaddr": "0xc85abc",
+      "mapped_address": "0x1085abc"
+    },
+    {
+      "keyword": "Sun",
+      "elf_vaddr": "0xc85afe",
+      "mapped_address": "0x1085afe"
+    },
+    {
+      "keyword": "Sun",
+      "elf_vaddr": "0xc85b2f",
+      "mapped_address": "0x1085b2f"
+    },
+    {
+      "keyword": "Sun",
+      "elf_vaddr": "0xc85b3e",
+      "mapped_address": "0x1085b3e"
+    },
+    {
+      "keyword": "Sun",
+      "elf_vaddr": "0xcb5bd0",
+      "mapped_address": "0x10b5bd0"
+    },
+    {
+      "keyword": "Sun",
+      "elf_vaddr": "0xcb5c14",
+      "mapped_address": "0x10b5c14"
+    }
+  ],
+  "xrefs": [
+    {
+      "record_type": "xref",
+      "keyword": "Peashooter",
+      "string_elf_vaddr": "0xc67a2f",
+      "xref_instruction_elf_vaddr": "0x136330",
+      "xref_type": "0",
+      "function_elf_vaddr": "0x136318",
+      "function_name": "sub_536318",
+      "xref_code": []
+    },
+    {
+      "record_type": "xref",
+      "keyword": "Peashooter",
+      "string_elf_vaddr": "0xc67a2f",
+      "xref_instruction_elf_vaddr": "0x3bc100",
+      "xref_type": "0",
+      "function_elf_vaddr": "0x3bc0c4",
+      "function_name": "sub_7bc0c4",
+      "xref_code": []
+    },
+    {
+      "record_type": "xref",
+      "keyword": "Peashooter",
+      "string_elf_vaddr": "0xc77dda",
+      "xref_instruction_elf_vaddr": "0x3f60b4",
+      "xref_type": "0",
+      "function_elf_vaddr": "0x3f609c",
+      "function_name": "sub_7f609c",
+      "xref_code": []
+    },
+    {
+      "record_type": "xref",
+      "keyword": "Sun",
+      "string_elf_vaddr": "0xc67a20",
+      "xref_instruction_elf_vaddr": "0x3c75e8",
+      "xref_type": "0",
+      "function_elf_vaddr": "0x3c75c4",
+      "function_name": "sub_7c75c4",
+      "xref_code": []
+    },
+    {
+      "record_type": "xref",
+      "keyword": "Sun",
+      "string_elf_vaddr": "0xc67a20",
+      "xref_instruction_elf_vaddr": "0x136140",
+      "xref_type": "0",
+      "function_elf_vaddr": "0x136128",
+      "function_name": "sub_536128",
+      "xref_code": []
+    },
+    {
+      "record_type": "xref",
+      "keyword": "Sun",
+      "string_elf_vaddr": "0xc67a20",
+      "xref_instruction_elf_vaddr": "0x3bc040",
+      "xref_type": "0",
+      "function_elf_vaddr": "0x3bc004",
+      "function_name": "sub_7bc004",
+      "xref_code": []
+    },
+    {
+      "record_type": "xref",
+      "keyword": "Sun",
+      "string_elf_vaddr": "0xc67bbf",
+      "xref_instruction_elf_vaddr": "0x3bd5d8",
+      "xref_type": "0",
+      "function_elf_vaddr": "0x3bd59c",
+      "function_name": "sub_7bd59c",
+      "xref_code": []
+    },
+    {
+      "record_type": "xref",
+      "keyword": "Sun",
+      "string_elf_vaddr": "0xc67bbf",
+      "xref_instruction_elf_vaddr": "0x1452b0",
+      "xref_type": "0",
+      "function_elf_vaddr": "0x145264",
+      "function_name": "sub_545264",
+      "xref_code": []
+    },
+    {
+      "record_type": "xref",
+      "keyword": "Sun",
+      "string_elf_vaddr": "0xc67bbf",
+      "xref_instruction_elf_vaddr": "0x1396bc",
+      "xref_type": "0",
+      "function_elf_vaddr": "0x139670",
+      "function_name": "sub_539670",
+      "xref_code": []
+    },
+    {
+      "record_type": "xref",
+      "keyword": "Sun",
+      "string_elf_vaddr": "0xc67bbf",
+      "xref_instruction_elf_vaddr": "0x3c75a0",
+      "xref_type": "0",
+      "function_elf_vaddr": "0x3c7550",
+      "function_name": "sub_7c7550",
+      "xref_code": []
+    },
+    {
+      "record_type": "xref",
+      "keyword": "Sun",
+      "string_elf_vaddr": "0xc67bbf",
+      "xref_instruction_elf_vaddr": "0x410b50",
+      "xref_type": "0",
+      "function_elf_vaddr": "0x410ad4",
+      "function_name": "sub_810ad4",
+      "xref_code": []
+    },
+    {
+      "record_type": "xref",
+      "keyword": "Sun",
+      "string_elf_vaddr": "0xc67bbf",
+      "xref_instruction_elf_vaddr": "0x101530",
+      "xref_type": "0",
+      "function_elf_vaddr": "0x1013a4",
+      "function_name": "sub_5013a4",
+      "xref_code": []
+    },
+    {
+      "record_type": "xref",
+      "keyword": "Sun",
+      "string_elf_vaddr": "0xc67bbf",
+      "xref_instruction_elf_vaddr": "0x3c752c",
+      "xref_type": "0",
+      "function_elf_vaddr": "0x3c74d8",
+      "function_name": "sub_7c74d8",
+      "xref_code": []
+    },
+    {
+      "record_type": "xref",
+      "keyword": "Sun",
+      "string_elf_vaddr": "0xc6ae61",
+      "xref_instruction_elf_vaddr": "0x1dae74",
+      "xref_type": "0",
+      "function_elf_vaddr": "0x1dad3c",
+      "function_name": "sub_5dad3c",
+      "xref_code": []
+    },
+    {
+      "record_type": "xref",
+      "keyword": "Sun",
+      "string_elf_vaddr": "0xc6ae86",
+      "xref_instruction_elf_vaddr": "0x66fa5c",
+      "xref_type": "0",
+      "function_elf_vaddr": "0x66fa0c",
+      "function_name": "sub_a6fa0c",
+      "xref_code": []
+    },
+    {
+      "record_type": "xref",
+      "keyword": "Sun",
+      "string_elf_vaddr": "0xc6ae86",
+      "xref_instruction_elf_vaddr": "0x1db2bc",
+      "xref_type": "0",
+      "function_elf_vaddr": "0x1db2a0",
+      "function_name": "sub_5db2a0",
+      "xref_code": []
+    },
+    {
+      "record_type": "xref",
+      "keyword": "Sun",
+      "string_elf_vaddr": "0xc7239d",
+      "xref_instruction_elf_vaddr": "0x322bdc",
+      "xref_type": "0",
+      "function_elf_vaddr": "0x322968",
+      "function_name": "sub_722968",
+      "xref_code": []
+    },
+    {
+      "record_type": "xref",
+      "keyword": "Sun",
+      "string_elf_vaddr": "0xc74672",
+      "xref_instruction_elf_vaddr": "0x10e2b8",
+      "xref_type": "0",
+      "function_elf_vaddr": "0x10e210",
+      "function_name": "sub_50e210",
+      "xref_code": []
+    },
+    {
+      "record_type": "xref",
+      "keyword": "Sun",
+      "string_elf_vaddr": "0xc74672",
+      "xref_instruction_elf_vaddr": "0x3789f4",
+      "xref_type": "0",
+      "function_elf_vaddr": "0x3789f0",
+      "function_name": "sub_7789f0",
+      "xref_code": []
+    },
+    {
+      "record_type": "xref",
+      "keyword": "Sun",
+      "string_elf_vaddr": "0xc74672",
+      "xref_instruction_elf_vaddr": "0x378a84",
+      "xref_type": "0",
+      "function_elf_vaddr": "0x378a38",
+      "function_name": "sub_778a38",
+      "xref_code": []
+    },
+    {
+      "record_type": "xref",
+      "keyword": "Sun",
+      "string_elf_vaddr": "0xc74672",
+      "xref_instruction_elf_vaddr": "0x377900",
+      "xref_type": "0",
+      "function_elf_vaddr": "0x3778dc",
+      "function_name": "sub_7778dc",
+      "xref_code": []
+    },
+    {
+      "record_type": "xref",
+      "keyword": "Sun",
+      "string_elf_vaddr": "0xc74672",
+      "xref_instruction_elf_vaddr": "0x508a4c",
+      "xref_type": "0",
+      "function_elf_vaddr": "0x508a1c",
+      "function_name": "sub_908a1c",
+      "xref_code": []
+    },
+    {
+      "record_type": "xref",
+      "keyword": "Sun",
+      "string_elf_vaddr": "0xc74672",
+      "xref_instruction_elf_vaddr": "0x36edbc",
+      "xref_type": "0",
+      "function_elf_vaddr": "0x36ed70",
+      "function_name": "sub_76ed70",
+      "xref_code": []
+    },
+    {
+      "record_type": "xref",
+      "keyword": "Sun",
+      "string_elf_vaddr": "0xc74672",
+      "xref_instruction_elf_vaddr": "0x509204",
+      "xref_type": "0",
+      "function_elf_vaddr": "0x5091b4",
+      "function_name": "sub_9091b4",
+      "xref_code": []
+    },
+    {
+      "record_type": "xref",
+      "keyword": "Sun",
+      "string_elf_vaddr": "0xc74683",
+      "xref_instruction_elf_vaddr": "0x36ef0c",
+      "xref_type": "0",
+      "function_elf_vaddr": "0x36eef4",
+      "function_name": "sub_76eef4",
+      "xref_code": []
+    },
+    {
+      "record_type": "xref",
+      "keyword": "Sun",
+      "string_elf_vaddr": "0xc74683",
+      "xref_instruction_elf_vaddr": "0x508b0c",
+      "xref_type": "0",
+      "function_elf_vaddr": "0x508ad0",
+      "function_name": "sub_908ad0",
+      "xref_code": []
+    },
+    {
+      "record_type": "xref",
+      "keyword": "Sun",
+      "string_elf_vaddr": "0xc767ec",
+      "xref_instruction_elf_vaddr": "0x3c4694",
+      "xref_type": "0",
+      "function_elf_vaddr": "0x3c4644",
+      "function_name": "sub_7c4644",
+      "xref_code": []
+    },
+    {
+      "record_type": "xref",
+      "keyword": "Sun",
+      "string_elf_vaddr": "0xc767fc",
+      "xref_instruction_elf_vaddr": "0x3c4738",
+      "xref_type": "0",
+      "function_elf_vaddr": "0x3c46e8",
+      "function_name": "sub_7c46e8",
+      "xref_code": []
+    },
+    {
+      "record_type": "xref",
+      "keyword": "Sun",
+      "string_elf_vaddr": "0xc76918",
+      "xref_instruction_elf_vaddr": "0x3c4e1c",
+      "xref_type": "0",
+      "function_elf_vaddr": "0x3c4dd0",
+      "function_name": "sub_7c4dd0",
+      "xref_code": []
+    },
+    {
+      "record_type": "xref",
+      "keyword": "Sun",
+      "string_elf_vaddr": "0xc7693a",
+      "xref_instruction_elf_vaddr": "0x3c4eb8",
+      "xref_type": "0",
+      "function_elf_vaddr": "0x3c4e70",
+      "function_name": "sub_7c4e70",
+      "xref_code": []
+    },
+    {
+      "record_type": "xref",
+      "keyword": "Sun",
+      "string_elf_vaddr": "0xc76961",
+      "xref_instruction_elf_vaddr": "0x3c4f54",
+      "xref_type": "0",
+      "function_elf_vaddr": "0x3c4f20",
+      "function_name": "sub_7c4f20",
+      "xref_code": []
+    },
+    {
+      "record_type": "xref",
+      "keyword": "Sun",
+      "string_elf_vaddr": "0xc76977",
+      "xref_instruction_elf_vaddr": "0x3c4ff8",
+      "xref_type": "0",
+      "function_elf_vaddr": "0x3c4fa8",
+      "function_name": "sub_7c4fa8",
+      "xref_code": []
+    },
+    {
+      "record_type": "xref",
+      "keyword": "Sun",
+      "string_elf_vaddr": "0xc7698f",
+      "xref_instruction_elf_vaddr": "0x3c509c",
+      "xref_type": "0",
+      "function_elf_vaddr": "0x3c5070",
+      "function_name": "sub_7c5070",
+      "xref_code": []
+    },
+    {
+      "record_type": "xref",
+      "keyword": "Sun",
+      "string_elf_vaddr": "0xc7c306",
+      "xref_instruction_elf_vaddr": "0x506240",
+      "xref_type": "0",
+      "function_elf_vaddr": "0x506210",
+      "function_name": "sub_906210",
+      "xref_code": []
+    },
+    {
+      "record_type": "xref",
+      "keyword": "Sun",
+      "string_elf_vaddr": "0xc7c306",
+      "xref_instruction_elf_vaddr": "0x506104",
+      "xref_type": "0",
+      "function_elf_vaddr": "0x5060c8",
+      "function_name": "sub_9060c8",
+      "xref_code": []
+    },
+    {
+      "record_type": "xref",
+      "keyword": "Sun",
+      "string_elf_vaddr": "0xc7c306",
+      "xref_instruction_elf_vaddr": "0x5061d4",
+      "xref_type": "0",
+      "function_elf_vaddr": "0x5061b8",
+      "function_name": "sub_9061b8",
+      "xref_code": []
+    },
+    {
+      "record_type": "xref",
+      "keyword": "Sun",
+      "string_elf_vaddr": "0xc7c306",
+      "xref_instruction_elf_vaddr": "0x10dfd0",
+      "xref_type": "0",
+      "function_elf_vaddr": "0x10df9c",
+      "function_name": "sub_50df9c",
+      "xref_code": []
+    },
+    {
+      "record_type": "xref",
+      "keyword": "Sun",
+      "string_elf_vaddr": "0xc7c306",
+      "xref_instruction_elf_vaddr": "0x506014",
+      "xref_type": "0",
+      "function_elf_vaddr": "0x505fd4",
+      "function_name": "sub_905fd4",
+      "xref_code": []
+    },
+    {
+      "record_type": "xref",
+      "keyword": "Sun",
+      "string_elf_vaddr": "0xc7c306",
+      "xref_instruction_elf_vaddr": "0x5071c0",
+      "xref_type": "0",
+      "function_elf_vaddr": "0x507180",
+      "function_name": "sub_907180",
+      "xref_code": []
+    },
+    {
+      "record_type": "xref",
+      "keyword": "Sun",
+      "string_elf_vaddr": "0xc7c32b",
+      "xref_instruction_elf_vaddr": "0x10e14c",
+      "xref_type": "0",
+      "function_elf_vaddr": "0x10e0a4",
+      "function_name": "sub_50e0a4",
+      "xref_code": []
+    },
+    {
+      "record_type": "xref",
+      "keyword": "Sun",
+      "string_elf_vaddr": "0xc7c32b",
+      "xref_instruction_elf_vaddr": "0x508774",
+      "xref_type": "0",
+      "function_elf_vaddr": "0x508734",
+      "function_name": "sub_908734",
+      "xref_code": []
+    },
+    {
+      "record_type": "xref",
+      "keyword": "Sun",
+      "string_elf_vaddr": "0xc7c32b",
+      "xref_instruction_elf_vaddr": "0x5084b0",
+      "xref_type": "0",
+      "function_elf_vaddr": "0x508470",
+      "function_name": "sub_908470",
+      "xref_code": []
+    },
+    {
+      "record_type": "xref",
+      "keyword": "Sun",
+      "string_elf_vaddr": "0xc7c32b",
+      "xref_instruction_elf_vaddr": "0x507e84",
+      "xref_type": "0",
+      "function_elf_vaddr": "0x507e40",
+      "function_name": "sub_907e40",
+      "xref_code": []
+    },
+    {
+      "record_type": "xref",
+      "keyword": "Sun",
+      "string_elf_vaddr": "0xc7c32b",
+      "xref_instruction_elf_vaddr": "0x5074a4",
+      "xref_type": "0",
+      "function_elf_vaddr": "0x507464",
+      "function_name": "sub_907464",
+      "xref_code": []
+    },
+    {
+      "record_type": "xref",
+      "keyword": "Sun",
+      "string_elf_vaddr": "0xc7c32b",
+      "xref_instruction_elf_vaddr": "0x507e18",
+      "xref_type": "0",
+      "function_elf_vaddr": "0x507dcc",
+      "function_name": "sub_907dcc",
+      "xref_code": []
+    },
+    {
+      "record_type": "xref",
+      "keyword": "Sun",
+      "string_elf_vaddr": "0xc7c32b",
+      "xref_instruction_elf_vaddr": "0x50756c",
+      "xref_type": "0",
+      "function_elf_vaddr": "0x507530",
+      "function_name": "sub_907530",
+      "xref_code": []
+    },
+    {
+      "record_type": "xref",
+      "keyword": "Sun",
+      "string_elf_vaddr": "0xc7c342",
+      "xref_instruction_elf_vaddr": "0x507798",
+      "xref_type": "0",
+      "function_elf_vaddr": "0x507768",
+      "function_name": "sub_907768",
+      "xref_code": []
+    },
+    {
+      "record_type": "xref",
+      "keyword": "Sun",
+      "string_elf_vaddr": "0xc7c342",
+      "xref_instruction_elf_vaddr": "0x5076b0",
+      "xref_type": "0",
+      "function_elf_vaddr": "0x507698",
+      "function_name": "sub_907698",
+      "xref_code": []
+    },
+    {
+      "record_type": "xref",
+      "keyword": "Sun",
+      "string_elf_vaddr": "0xc7c3d7",
+      "xref_instruction_elf_vaddr": "0x508d88",
+      "xref_type": "0",
+      "function_elf_vaddr": "0x508d38",
+      "function_name": "sub_908d38",
+      "xref_code": []
+    },
+    {
+      "record_type": "xref",
+      "keyword": "Sun",
+      "string_elf_vaddr": "0xc7c3e9",
+      "xref_instruction_elf_vaddr": "0x508e2c",
+      "xref_type": "0",
+      "function_elf_vaddr": "0x508df8",
+      "function_name": "sub_908df8",
+      "xref_code": []
+    },
+    {
+      "record_type": "xref",
+      "keyword": "Sun",
+      "string_elf_vaddr": "0xc7c3f9",
+      "xref_instruction_elf_vaddr": "0x508ed0",
+      "xref_type": "0",
+      "function_elf_vaddr": "0x508e84",
+      "function_name": "sub_908e84",
+      "xref_code": []
+    },
+    {
+      "record_type": "xref",
+      "keyword": "Sun",
+      "string_elf_vaddr": "0xc85afe",
+      "xref_instruction_elf_vaddr": "0x66f7cc",
+      "xref_type": "0",
+      "function_elf_vaddr": "0x66f790",
+      "function_name": "sub_a6f790",
+      "xref_code": []
+    },
+    {
+      "record_type": "xref",
+      "keyword": "Sun",
+      "string_elf_vaddr": "0xc85b3e",
+      "xref_instruction_elf_vaddr": "0x66f9c0",
+      "xref_type": "0",
+      "function_elf_vaddr": "0x66f970",
+      "function_name": "sub_a6f970",
+      "xref_code": []
+    },
+    {
+      "record_type": "xref",
+      "keyword": "Sun",
+      "string_elf_vaddr": "0xcb5bd0",
+      "xref_instruction_elf_vaddr": "0xb4c308",
+      "xref_type": "0",
+      "function_elf_vaddr": "0xb4c280",
+      "function_name": "sub_f4c280",
+      "xref_code": []
+    },
+    {
+      "record_type": "xref",
+      "keyword": "Sun",
+      "string_elf_vaddr": "0xcb5c14",
+      "xref_instruction_elf_vaddr": "0xb4c350",
+      "xref_type": "0",
+      "function_elf_vaddr": "0xb4c280",
+      "function_name": "sub_f4c280",
+      "xref_code": []
+    },
+    {
+      "record_type": "xref",
+      "keyword": "Sun",
+      "string_elf_vaddr": "0xcb5c14",
+      "xref_instruction_elf_vaddr": "0xb4c330",
+      "xref_type": "0",
+      "function_elf_vaddr": "0xb4c280",
+      "function_name": "sub_f4c280",
+      "xref_code": []
+    }
+  ],
+  "function_candidates": [
+    {
+      "elf_vaddr": "0x1013a4",
+      "name": "sub_5013a4"
+    },
+    {
+      "elf_vaddr": "0x10df9c",
+      "name": "sub_50df9c"
+    },
+    {
+      "elf_vaddr": "0x10e0a4",
+      "name": "sub_50e0a4"
+    },
+    {
+      "elf_vaddr": "0x10e210",
+      "name": "sub_50e210"
+    },
+    {
+      "elf_vaddr": "0x136128",
+      "name": "sub_536128"
+    },
+    {
+      "elf_vaddr": "0x136318",
+      "name": "sub_536318"
+    },
+    {
+      "elf_vaddr": "0x139670",
+      "name": "sub_539670"
+    },
+    {
+      "elf_vaddr": "0x145264",
+      "name": "sub_545264"
+    },
+    {
+      "elf_vaddr": "0x1dad3c",
+      "name": "sub_5dad3c"
+    },
+    {
+      "elf_vaddr": "0x1db2a0",
+      "name": "sub_5db2a0"
+    },
+    {
+      "elf_vaddr": "0x322968",
+      "name": "sub_722968"
+    },
+    {
+      "elf_vaddr": "0x36ed70",
+      "name": "sub_76ed70"
+    },
+    {
+      "elf_vaddr": "0x36eef4",
+      "name": "sub_76eef4"
+    },
+    {
+      "elf_vaddr": "0x3778dc",
+      "name": "sub_7778dc"
+    },
+    {
+      "elf_vaddr": "0x3789f0",
+      "name": "sub_7789f0"
+    },
+    {
+      "elf_vaddr": "0x378a38",
+      "name": "sub_778a38"
+    },
+    {
+      "elf_vaddr": "0x3bc004",
+      "name": "sub_7bc004"
+    },
+    {
+      "elf_vaddr": "0x3bc0c4",
+      "name": "sub_7bc0c4"
+    },
+    {
+      "elf_vaddr": "0x3bd59c",
+      "name": "sub_7bd59c"
+    },
+    {
+      "elf_vaddr": "0x3c4644",
+      "name": "sub_7c4644"
+    },
+    {
+      "elf_vaddr": "0x3c46e8",
+      "name": "sub_7c46e8"
+    },
+    {
+      "elf_vaddr": "0x3c4dd0",
+      "name": "sub_7c4dd0"
+    },
+    {
+      "elf_vaddr": "0x3c4e70",
+      "name": "sub_7c4e70"
+    },
+    {
+      "elf_vaddr": "0x3c4f20",
+      "name": "sub_7c4f20"
+    },
+    {
+      "elf_vaddr": "0x3c4fa8",
+      "name": "sub_7c4fa8"
+    },
+    {
+      "elf_vaddr": "0x3c5070",
+      "name": "sub_7c5070"
+    },
+    {
+      "elf_vaddr": "0x3c74d8",
+      "name": "sub_7c74d8"
+    },
+    {
+      "elf_vaddr": "0x3c7550",
+      "name": "sub_7c7550"
+    },
+    {
+      "elf_vaddr": "0x3c75c4",
+      "name": "sub_7c75c4"
+    },
+    {
+      "elf_vaddr": "0x3f609c",
+      "name": "sub_7f609c"
+    },
+    {
+      "elf_vaddr": "0x410ad4",
+      "name": "sub_810ad4"
+    },
+    {
+      "elf_vaddr": "0x505fd4",
+      "name": "sub_905fd4"
+    },
+    {
+      "elf_vaddr": "0x5060c8",
+      "name": "sub_9060c8"
+    },
+    {
+      "elf_vaddr": "0x5061b8",
+      "name": "sub_9061b8"
+    },
+    {
+      "elf_vaddr": "0x506210",
+      "name": "sub_906210"
+    },
+    {
+      "elf_vaddr": "0x507180",
+      "name": "sub_907180"
+    },
+    {
+      "elf_vaddr": "0x507464",
+      "name": "sub_907464"
+    },
+    {
+      "elf_vaddr": "0x507530",
+      "name": "sub_907530"
+    },
+    {
+      "elf_vaddr": "0x507698",
+      "name": "sub_907698"
+    },
+    {
+      "elf_vaddr": "0x507768",
+      "name": "sub_907768"
+    },
+    {
+      "elf_vaddr": "0x507dcc",
+      "name": "sub_907dcc"
+    },
+    {
+      "elf_vaddr": "0x507e40",
+      "name": "sub_907e40"
+    },
+    {
+      "elf_vaddr": "0x508470",
+      "name": "sub_908470"
+    },
+    {
+      "elf_vaddr": "0x508734",
+      "name": "sub_908734"
+    },
+    {
+      "elf_vaddr": "0x508a1c",
+      "name": "sub_908a1c"
+    },
+    {
+      "elf_vaddr": "0x508ad0",
+      "name": "sub_908ad0"
+    },
+    {
+      "elf_vaddr": "0x508d38",
+      "name": "sub_908d38"
+    },
+    {
+      "elf_vaddr": "0x508df8",
+      "name": "sub_908df8"
+    },
+    {
+      "elf_vaddr": "0x508e84",
+      "name": "sub_908e84"
+    },
+    {
+      "elf_vaddr": "0x5091b4",
+      "name": "sub_9091b4"
+    },
+    {
+      "elf_vaddr": "0x66f790",
+      "name": "sub_a6f790"
+    },
+    {
+      "elf_vaddr": "0x66f970",
+      "name": "sub_a6f970"
+    },
+    {
+      "elf_vaddr": "0x66fa0c",
+      "name": "sub_a6fa0c"
+    },
+    {
+      "elf_vaddr": "0xb4c280",
+      "name": "sub_f4c280"
+    }
+  ]
+}
