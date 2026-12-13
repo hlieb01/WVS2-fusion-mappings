@@ -1,0 +1,11 @@
+PVZ2 LibPVZ2.so function-candidate map
+
+Target: PVZ2 13.6.1, Android arm64-v8a
+Library SHA-256: 1cd1a96508b1ca8b4c4991940eb0ed591a98feb2c37c6cca77de1e200b698ec4
+ELF build ID: 3096e3763fd7b9d4c1633ee0ccdefbb8ecf9f809
+Analysis: angr 10.0.8 CFGFast, executable sections, indirect-jump resolution disabled, function-prologue scan enabled.
+Function candidates: 560402; ELF-symbol-named candidates: 9986.
+
+Warning: this is a heuristic static-analysis map, NOT a verified count of true functions. CFGFast may miss, split, merge, or falsely identify functions. Names are only preserved where available from defined dynamic ELF symbols; most local/stripped candidates are address-only. Validate candidates in Ghidra/radare2 before hooking or patching.
+
+No APK or .so is included in this package.

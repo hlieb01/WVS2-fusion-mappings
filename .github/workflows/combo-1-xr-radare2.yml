@@ -1,0 +1,65 @@
+name: PVZ2 sequential xr then radare2
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  analyze:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download libPVZ2.so
+        env:
+          LIBRARY_URL: ${{ secrets.WVS2_LATEST_ARM64_LIBRARY_URL }}
+        run: |
+          set -euo pipefail
+          test -n "$LIBRARY_URL" || { echo 'Set WVS2_LATEST_ARM64_LIBRARY_URL secret' >&2; exit 2; }
+          curl -fLsS --retry 3 "$LIBRARY_URL" -o "$RUNNER_TEMP/libPVZ2.so"
+          echo "LIB=$RUNNER_TEMP/libPVZ2.so" >> "$GITHUB_ENV"
+      - name: Prepare output directory
+        run: mkdir -p "$RUNNER_TEMP/results"
+      - name: Set up Rust
+        uses: dtolnay/rust-toolchain@stable
+      - name: Set up Rust
+        uses: dtolnay/rust-toolchain@stable
+      - name: Install xr
+        run: cargo install xrefs --locked
+      - name: Run xr (sequential stage 1)
+        shell: bash
+        run: |
+          set -o pipefail
+          xr "$LIB" --depth paired --format jsonl --limit 0 2>&1 | tee -a "$RUNNER_TEMP/results/tool-output.txt"
+      - name: Install radare2
+        run: sudo apt-get update && sudo apt-get install -y radare2
+      - name: Run radare2 (sequential stage 2)
+        shell: bash
+        run: |
+          set -o pipefail
+          r2 -q -e scr.color=false -A -c "axq" "$LIB" 2>&1 | tee -a "$RUNNER_TEMP/results/tool-output.txt"
+      - name: Export CSV, JSON and JSONL
+        if: always()
+        env:
+          TOOL: xr+radare2
+          MODE: sequential
+          REPORT: ${{ runner.temp }}/results/tool-output.txt
+        run: |
+          python3 - <<'PY2'
+          import csv,json,os,pathlib
+          d=pathlib.Path(os.environ['RUNNER_TEMP'])/'results'; d.mkdir(exist_ok=True)
+          raw=d/'tool-output.txt'; text=raw.read_text(errors='replace') if raw.exists() else ''
+          meta={'record_type':'metadata','tool':os.environ['TOOL'],'mode':os.environ['MODE'],'game_version':'13.6.1','arch':'arm64-v8a','note':'Raw tool output is preserved as one record; see tool-output.txt.'}
+          records=[{'record_type':'analysis_output','text':text}] if text else []
+          (d/'mapping.json').write_text(json.dumps({**meta,'records':records},indent=2)+'\n')
+          (d/'mapping.jsonl').write_text('\n'.join(json.dumps(r) for r in [meta,*records])+'\n')
+          with (d/'mapping.csv').open('w',newline='') as f:
+            w=csv.DictWriter(f,fieldnames=['record_type','tool','mode','game_version','arch','note','text']); w.writeheader(); w.writerow(meta); w.writerows(records)
+          PY2
+      - name: Upload analysis artifacts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: pvz2-xr+radare2-sequential
+          path: ${{ runner.temp }}/results/
+          if-no-files-found: warn
+          retention-days: 14
