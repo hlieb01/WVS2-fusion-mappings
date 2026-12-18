@@ -11,16 +11,16 @@ jobs:
       - uses: actions/checkout@v4
       - name: Download libPVZ2.so
         env:
-          LIBRARY_URL: ${{ secrets.WVS2_LATEST_ARM64_LIBRARY_URL }}
-          PRIVATE_LIBS_TOKEN: ${{ secrets.WVS2_PRIVATE_LIBS_TOKEN }}
+          GH_TOKEN: ${{ secrets.WVS2_PRIVATE_LIBS_TOKEN }}
         run: |
           set -euo pipefail
-          test -n "$LIBRARY_URL" || { echo 'Set WVS2_LATEST_ARM64_LIBRARY_URL secret' >&2; exit 2; }
-          test -n "$PRIVATE_LIBS_TOKEN" || { echo 'Set WVS2_PRIVATE_LIBS_TOKEN secret' >&2; exit 2; }
-          curl -fLsS --retry 3 \
-            -H "Authorization: token $PRIVATE_LIBS_TOKEN" \
-            -H "Accept: application/octet-stream" \
-            "$LIBRARY_URL" -o "$RUNNER_TEMP/libPVZ2.so"
+          test -n "$GH_TOKEN" || { echo 'Set WVS2_PRIVATE_LIBS_TOKEN secret' >&2; exit 2; }
+          gh release download \
+            --repo hlieb01/WVS2-private-libs \
+            --pattern wvs2lib.so \
+            --dir "$RUNNER_TEMP" \
+            --clobber
+          mv "$RUNNER_TEMP/wvs2lib.so" "$RUNNER_TEMP/libPVZ2.so"
           echo "LIB=$RUNNER_TEMP/libPVZ2.so" >> "$GITHUB_ENV"
       - name: Prepare output directory
         run: mkdir -p "$RUNNER_TEMP/results"
