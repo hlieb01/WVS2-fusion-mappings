@@ -30,7 +30,10 @@ jobs:
         shell: bash
         run: |
           set -o pipefail
-          GHIDRA=$(find "$RUNNER_TEMP" -maxdepth 1 -type d -name 'ghidra_*_PUBLIC' | head -1); "$GHIDRA/support/analyzeHeadless" "$RUNNER_TEMP/ghidra-project" PVZ2 -import "$LIB" -scriptPath "$GITHUB_WORKSPACE" -postScript ghidra_auto_map.py -deleteProject 2>&1 | tee -a "$RUNNER_TEMP/results/tool-output.txt"
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/ghidra-project"
+          GHIDRA=$(find "$RUNNER_TEMP" -maxdepth 1 -type d -name 'ghidra_*_PUBLIC' | head -1)
+          "$GHIDRA/support/analyzeHeadless" "$RUNNER_TEMP/ghidra-project" PVZ2 -import "$LIB" -scriptPath "$GITHUB_WORKSPACE" -postScript ghidra_auto_map.py -deleteProject 2>&1 | tee -a "$RUNNER_TEMP/results/tool-output.txt"
       - name: Install radare2
         run: sudo apt-get update && sudo apt-get install -y radare2
       - name: Run radare2 (sequential stage 2)
