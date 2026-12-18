@@ -34,4 +34,10 @@ for data in listing.getDefinedData(True):
                 print("  XREF {} -> {} {}".format(source, fn.getEntryPoint(), fn.getName()))
             else:
                 print("  XREF {} (no containing function)".format(source))
+# Provide bounded candidates for downstream analyzers when keyword XREFs are absent.
+for index, fn in enumerate(fm.getFunctions(True)):
+    monitor.checkCancelled()
+    if index >= 128:
+        break
+    print("FUNCTION_CANDIDATE {} {}".format(fn.getEntryPoint(), fn.getName()))
 print("Finished string XREF scan")

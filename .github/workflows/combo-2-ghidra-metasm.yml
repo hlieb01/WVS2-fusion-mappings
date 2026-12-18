@@ -42,8 +42,12 @@ jobs:
           p=pathlib.Path(os.environ['RUNNER_TEMP'])/'results/tool-output.txt'
           found=[]
           for line in p.read_text(errors='replace').splitlines():
-            if 'XREF ' not in line or ' -> ' not in line: continue
-            value=line.split(' -> ',1)[1].split()[0].split(':')[-1]
+            if 'XREF ' in line and ' -> ' in line:
+              value=line.split(' -> ',1)[1].split()[0].split(':')[-1]
+            elif 'FUNCTION_CANDIDATE ' in line:
+              value=line.split('FUNCTION_CANDIDATE ',1)[1].split()[0].split(':')[-1]
+            else:
+              continue
             value=value.removeprefix('0x')
             if re.fullmatch(r'[0-9a-fA-F]+',value): found.append(value.lower())
           entries=list(dict.fromkeys(found))[:128]
