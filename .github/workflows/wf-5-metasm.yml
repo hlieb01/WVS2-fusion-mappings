@@ -30,7 +30,7 @@ jobs:
         shell: bash
         run: |
           set -o pipefail
-          ruby -r metasm -e "cpu=Metasm::Shellcode.assemble(Metasm::ARM64.new, File.binread(ENV.fetch('LIB'))); puts cpu.dump" 2>&1 | tee "$RUNNER_TEMP/results/tool-output.txt"
+          ruby -r metasm -e 'elf=Metasm::ELF.decode_file(ENV.fetch("LIB")); sec=elf.sections.find{|x|x.name==".text"} or abort "no .text"; d=elf.init_disassembler; addr=sec.addr; 256.times { ins=d.disassemble_instruction(addr); break unless ins; puts ins.to_s; addr+=ins.bin_length }' 2>&1 | tee "$RUNNER_TEMP/results/tool-output.txt"
       - name: Export CSV, JSON and JSONL
         if: always()
         env:

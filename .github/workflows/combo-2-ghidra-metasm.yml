@@ -25,19 +25,36 @@ jobs:
       - name: Prepare output directory
         run: mkdir -p "$RUNNER_TEMP/results"
       - name: Install Ghidra
-        run: sudo apt-get update && sudo apt-get install -y unzip default-jdk wget && wget -q https://github.com/NationalSecurityAgency/ghidra/releases/download/Ghidra_11.3.2_build/ghidra_11.3.2_PUBLIC_20250305.zip -O "$RUNNER_TEMP/ghidra.zip" && unzip -q "$RUNNER_TEMP/ghidra.zip" -d "$RUNNER_TEMP"
+        run: sudo apt-get update && sudo apt-get install -y unzip default-jdk wget && wget -q https://github.com/NationalSecurityAgency/ghidra/releases/download/Ghidra_11.3.2_build/ghidra_11.3.2_PUBLIC_20250415.zip -O "$RUNNER_TEMP/ghidra.zip" && unzip -q "$RUNNER_TEMP/ghidra.zip" -d "$RUNNER_TEMP"
       - name: Run Ghidra (sequential stage 1)
         shell: bash
         run: |
           set -o pipefail
           GHIDRA=$(find "$RUNNER_TEMP" -maxdepth 1 -type d -name 'ghidra_*_PUBLIC' | head -1); "$GHIDRA/support/analyzeHeadless" "$RUNNER_TEMP/ghidra-project" PVZ2 -import "$LIB" -scriptPath "$GITHUB_WORKSPACE" -postScript ghidra_auto_map.py -deleteProject 2>&1 | tee -a "$RUNNER_TEMP/results/tool-output.txt"
+      - name: Extract Ghidra function candidates
+        shell: bash
+        run: |
+          python3 - <<'PY2'
+          import os,re,pathlib
+          p=pathlib.Path(os.environ['RUNNER_TEMP'])/'results/tool-output.txt'
+          found=[]
+          for line in p.read_text(errors='replace').splitlines():
+            if 'XREF ' not in line or ' -> ' not in line: continue
+            value=line.split(' -> ',1)[1].split()[0].split(':')[-1]
+            value=value.removeprefix('0x')
+            if re.fullmatch(r'[0-9a-fA-F]+',value): found.append(value.lower())
+          entries=list(dict.fromkeys(found))[:128]
+          if not entries: raise SystemExit('Ghidra emitted no parsable XRef function entries')
+          with open(os.environ['GITHUB_ENV'],'a') as f: f.write('METASM_ENTRIES='+','.join(entries)+'\n')
+          print('Metasm entries from Ghidra:',len(entries))
+          PY2
       - name: Install Metasm
         run: sudo apt-get update && sudo apt-get install -y ruby ruby-dev build-essential && sudo gem install metasm
       - name: Run Metasm (sequential stage 2)
         shell: bash
         run: |
           set -o pipefail
-          ruby -r metasm -e "cpu=Metasm::Shellcode.assemble(Metasm::ARM64.new, File.binread(ENV.fetch('LIB'))); puts cpu.dump" 2>&1 | tee -a "$RUNNER_TEMP/results/tool-output.txt"
+          ruby -r metasm -e 'elf=Metasm::ELF.decode_file(ENV.fetch("LIB")); d=elf.init_disassembler; entries=ENV.fetch("METASM_ENTRIES").split(",").map{|x|Integer(x,16)}; entries.each { |start| puts "FUNCTION #{start.to_s(16)}"; addr=start; 16.times { ins=d.disassemble_instruction(addr); break unless ins; puts ins.to_s; addr+=ins.bin_length } }' 2>&1 | tee -a "$RUNNER_TEMP/results/tool-output.txt"
       - name: Export CSV, JSON and JSONL
         if: always()
         env:

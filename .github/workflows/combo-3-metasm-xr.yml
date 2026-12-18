@@ -30,7 +30,7 @@ jobs:
         shell: bash
         run: |
           set -o pipefail
-          ruby -r metasm -e "puts Metasm::ELF.new(File.binread(ENV.fetch('LIB'))).sections.map(&:name)" 2>&1 | tee -a "$RUNNER_TEMP/results/tool-output.txt"
+          ruby -r metasm -e 'path=ENV.fetch("LIB"); elf=Metasm::ELF.decode_file(path); sec=elf.sections.find{|x|x.name==".rodata"} or abort "no .rodata"; raw=File.binread(path).byteslice(sec.offset,sec.size); raw.to_enum(:scan,/[\x20-\x7e]{4,}/).each { m=Regexp.last_match; puts sprintf("0x%x\t%s",sec.addr+m.begin(0),m[0]) }' 2>&1 | tee -a "$RUNNER_TEMP/results/tool-output.txt"
       - name: Set up Rust
         uses: dtolnay/rust-toolchain@stable
       - name: Install xr
